@@ -48,7 +48,7 @@ The visualizers work right away. To turn on the AI features, get a free key at [
 | Compare | Two algorithms side by side, with a verdict |
 | Ask | Chat with a DSA tutor |
 
-<img src="docs/explain.png" alt="AI Assistant" width="760">
+<img src="Screenshot_2.png" alt="AI Assistant" width="760">
 
 ## Under the hood
 
