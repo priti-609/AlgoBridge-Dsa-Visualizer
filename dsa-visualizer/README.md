@@ -12,13 +12,13 @@
 
 ### Dashboard
 ![Dashboard](Screenshots/Screenshot_4.png)
-
+<br>
 ### Data Structure Visualization
 ![Data Structure Visualization](Screenshots/Screenshot_3.png)
-
+<br>
 ### Light Background
 ![Light Background](Screenshots/Screenshot_1.png)
-
+<br>
 </div>
 
 ## Run it in 2 steps
