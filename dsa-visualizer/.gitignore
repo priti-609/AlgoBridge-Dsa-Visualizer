@@ -1,0 +1,10 @@
+target/
+bin/
+.settings/
+.classpath
+.project
+*.class
+
+# Local secrets and tools - never commit
+.env
+.tools/
