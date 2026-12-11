@@ -15,13 +15,13 @@
 ![Dashboard](Screenshots/Screenshot_1.png)
 
 ### Resume Editor
-![Resume Editor](Assets/screenshots/resume-editor.png)
+![Resume Editor](Screenshots/Screenshot_2.png)
 
 ### Resume Checker
-![Resume Checker](Assets/screenshots/resume-checker.png)
+![Resume Checker](Screenshots/Screenshot_3.png)
 
 ### AI Analyzer
-![Resume Analyzer](Assets/screenshots/ai-analyzer.png)
+![Resume Analyzer](Screenshots/Screenshot_4.png)
 
 </div>
 
