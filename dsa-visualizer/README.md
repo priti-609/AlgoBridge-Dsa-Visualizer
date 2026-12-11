@@ -12,7 +12,7 @@
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard](Screenshots/Screenshots_1.png)
+![Dashboard](Screenshots/Screenshot_1.png)
 
 ### Resume Editor
 ![Resume Editor](Assets/screenshots/resume-editor.png)
