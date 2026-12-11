@@ -13,9 +13,6 @@
 ### Dashboard
 ![Dashboard](Screenshots/Screenshot_4.png)
 
-### AI Assistant
-![Ai Assistant](Screenshots/Screenshot_2.png)
-
 ### Data Structure Visualization
 ![Data Structure Visualization](Screenshots/Screenshot_3.png)
 
