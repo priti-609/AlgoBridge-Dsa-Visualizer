@@ -9,9 +9,22 @@
 ![Maven](https://img.shields.io/badge/build-Maven-blue)
 [![CI](https://github.com/priti-609/AlgoBridge-Dsa-Visualizer/actions/workflows/ci.yml/badge.svg)]([https://github.com/YOUR-USERNAME/YOUR-REPO/](https://github.com/priti-609/AlgoBridge-Dsa-Visualizer/)actions)
 
-<img src="docs/hero.png" alt="DSA Visualizer" width="860">
+## Application Screenshots
 
-[Demo video](docs/demo.mp4)
+### Login Page
+![Login Page](Screenshots/Screenshots_1.png)
+
+### Dashboard
+![Dashboard](Assets/screenshots/dashboard.png)
+
+### Resume Editor
+![Resume Editor](Assets/screenshots/resume-editor.png)
+
+### Resume Checker
+![Resume Checker](Assets/screenshots/resume-checker.png)
+
+### AI Analyzer
+![Resume Analyzer](Assets/screenshots/ai-analyzer.png)
 
 </div>
 
