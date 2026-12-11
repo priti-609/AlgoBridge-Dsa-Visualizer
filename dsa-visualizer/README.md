@@ -7,7 +7,7 @@
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-7c3aed)
 ![Maven](https://img.shields.io/badge/build-Maven-blue)
-[![CI](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions)
+[![CI](https://github.com/priti-609/AlgoBridge-Dsa-Visualizer/actions/workflows/ci.yml/badge.svg)]([https://github.com/YOUR-USERNAME/YOUR-REPO/](https://github.com/priti-609/AlgoBridge-Dsa-Visualizer/)actions)
 
 <img src="docs/hero.png" alt="DSA Visualizer" width="860">
 
