@@ -11,11 +11,8 @@
 
 ## Application Screenshots
 
-### Login Page
-![Login Page](Screenshots/Screenshots_1.png)
-
 ### Dashboard
-![Dashboard](Assets/screenshots/dashboard.png)
+![Dashboard](Screenshots/Screenshots_1.png)
 
 ### Resume Editor
 ![Resume Editor](Assets/screenshots/resume-editor.png)
