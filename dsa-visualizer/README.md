@@ -1,85 +1,85 @@
-# DSA Visualizer, now with Gemini AI
+<div align="center">
 
-A JavaFX desktop app that **shows** data structures and algorithms running step by step, and now also **explains** them with Google's Gemini AI: step-by-step explanations, complexity analysis, a Java code reviewer, algorithm comparison and a DSA learning chat.
+# DSA Visualizer + Gemini AI Tutor
 
-- Visualizers: Array, Stack, Queue, Linked List, Binary Search Tree, 5 sorting and 2 searching algorithms, with playback controls, pseudocode highlighting and light/dark themes.
-- AI Assistant: Explain, Complexity, Review code, Compare, Ask (see below).
+**Watch data structures and algorithms run step by step, then ask an AI tutor to explain them.**
+
+![Java 21](https://img.shields.io/badge/Java-21-orange)
+![JavaFX 21](https://img.shields.io/badge/JavaFX-21-7c3aed)
+![Maven](https://img.shields.io/badge/build-Maven-blue)
+[![CI](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions)
+
+<img src="docs/hero.png" alt="DSA Visualizer" width="860">
+
+[Demo video](docs/demo.mp4)
+
+</div>
 
 ## Run it in 2 steps
 
-You only need a **JDK 21 or newer** ([free download](https://adoptium.net)). Maven is downloaded for you if you do not have it.
+Requires **JDK 21+** ([download](https://adoptium.net/)). Maven is downloaded automatically. The first run downloads JavaFX and takes about a minute.
 
 ```bash
-git clone https://github.com/<your-user>/<your-repo>.git
-cd <your-repo>
-./run.sh          # macOS / Linux      (Windows: run.bat)
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+cd YOUR-REPO && ./run.sh        # Windows: run.bat
 ```
 
-The first run downloads JavaFX and takes about a minute. After that it starts in seconds.
-If `./run.sh` is not executable, use `bash run.sh`.
+The visualizers work right away. To turn on the AI features, get a free key at [Google AI Studio](https://aistudio.google.com/apikey), copy `.env.example` to `.env` and paste it after `GEMINI_API_KEY=`.
 
-**The visualizers work immediately, with no key.** To switch the AI features on, add a free Gemini key (30 seconds):
+## Features
 
-1. Create a key at <https://aistudio.google.com/apikey>.
-2. Copy `.env.example` to `.env` and paste the key after `GEMINI_API_KEY=`, then run `./run.sh` again.
-
-`.env` is listed in `.gitignore`, so the key can never be committed. You can also set the `GEMINI_API_KEY` environment variable yourself instead of using `.env`.
-
-## AI features
-
-Open **AI Assistant** in the sidebar, or press **Explain with AI** on the Sorting and Searching pages.
+- **Visualizers:** Array, Stack, Queue, Linked List, BST, 5 sorting and 2 searching algorithms, with playback controls and light/dark themes.
+- **AI Assistant** (sidebar, or "Explain with AI" on the Sorting and Searching pages):
 
 | Mode | What you get |
 |---|---|
-| Explain | The core idea, numbered steps in plain language, a worked example, common mistakes |
-| Complexity | Best / average / worst time and space, the reasoning, and an example with real numbers |
-| Review code | Paste Java code; get errors, warnings and tips (with line numbers and fixes) and an improved version |
-| Compare | Two algorithms side by side: how they work, time, space, when to use each, and a verdict |
-| Ask | A chat tutor for any DSA question, with follow-ups |
+| Explain | Idea, steps, worked example, common mistakes |
+| Complexity | Best / average / worst time and space, with reasoning |
+| Review code | Paste Java code, get issues with line numbers, fixes and an improved version |
+| Compare | Two algorithms side by side, with a verdict |
+| Ask | Chat with a DSA tutor |
 
-Requests run in the background with a loading animation and a Cancel button. Network failures, bad keys, rate limits, timeouts and blocked answers each show a clear message instead of crashing.
+<img src="docs/explain.png" alt="AI Assistant" width="760">
 
-## Configuration
+## Under the hood
 
-| Variable | Meaning | Default |
-|---|---|---|
-| `GEMINI_API_KEY` | Your key (`GOOGLE_API_KEY` also works) | none: AI shows a setup hint |
-| `GEMINI_MODEL` | Gemini model to use | `gemini-3.8-flash` |
-
-If a model name is ever retired by Google, set `GEMINI_MODEL` to a current one (see <https://ai.google.dev/gemini-api/docs/models>); no code change is needed.
-
-## Security and privacy
-
-- The key is read **only** from the environment (or the git-ignored `.env`). It is never in the source, never written to disk by the app, never logged, and is removed from every error message.
-- It is sent to Google in the `x-goog-api-key` header, not in the URL.
-- When you use an AI feature, the text you type or paste (algorithm name, code, question) is sent to Google's Gemini API. Do not paste confidential code.
-
-## Run without the script
-
-```bash
-mvn javafx:run      # run
-mvn test            # tests (no key or network needed)
-```
-
-## Project layout
+- Gemini calls use `java.net.http` and run on background threads, so the UI never freezes. Requests can be cancelled.
+- Answers come back as JSON, are parsed into typed results and shown as cards.
+- Errors (bad key, rate limit, offline, timeout, blocked answer) show clear messages instead of crashing.
+- The client is unit-tested against a local mock server: `mvn test` needs no key or network.
 
 ```
 src/main/java/com/dsavisualizer/
-  ai/               Gemini client (java.net.http), prompts, typed results, error handling
-  controller/       one controller per page; AiAssistantController is the new AI page
-  visualization/    reusable UI parts; AiCards, AiLoadingView, ChatView, MarkdownView are new
-  algorithms/ model/ service/ util/   unchanged visualizer logic
-src/main/resources/css/               base.css (AI styles appended) + light and dark themes
+  ai/             Gemini client, prompts, results, errors
+  controller/     one controller per page
+  visualization/  reusable UI parts and AI cards
+  algorithms/ model/ service/ util/
 ```
+
+## Configuration
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Your Gemini key | none (AI shows a setup hint) |
+| `GEMINI_MODEL` | Model to use. Change it if Google retires the default | `gemini-3.8-flash` |
+
+## Security and privacy
+
+- The key is read only from the environment or the git-ignored `.env`. It is never in the source or logs, and is sent in a header, not the URL. Never commit `.env`.
+- When you use an AI feature, the text you enter (algorithm name, code, question) is sent to Google's Gemini API. Don't paste confidential code.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| "Java 21 or newer is required" | Install a JDK 21+ from <https://adoptium.net> and open a new terminal |
-| AI page says no key found | Check `.env` is next to `run.sh` and contains `GEMINI_API_KEY=...` (no spaces around `=`) |
-| "API key problem" | The key is invalid or restricted; create a new one in Google AI Studio |
+| "Java 21 or newer is required" | Install JDK 21+ and open a new terminal |
+| AI page says no key found | Put `.env` next to `run.sh` with `GEMINI_API_KEY=...` (no spaces around `=`) |
+| "API key problem" | The key is invalid; create a new one |
 | "Slow down a little" | Free-tier rate limit; wait a minute |
-| "Model not found" | Set `GEMINI_MODEL` to a model your key can use |
-| Offline / proxy | Check your connection; corporate proxies may block `generativelanguage.googleapis.com` |
-| No window on a server | JavaFX needs a desktop display |
+| "Model not found" | Set `GEMINI_MODEL` to a current model |
+
+AI answers can be wrong, so check anything important.
+
+## Author
+
+**YOUR NAME** · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [GitHub](https://github.com/YOUR-USERNAME) · your.email@example.com
