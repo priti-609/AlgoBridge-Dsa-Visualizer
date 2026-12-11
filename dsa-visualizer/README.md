@@ -12,16 +12,16 @@
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard](Screenshots/Screenshot_1.png)
+![Dashboard](Screenshots/Screenshot_4.png)
 
-### Resume Editor
-![Resume Editor](Screenshots/Screenshot_2.png)
+### AI Assistant
+![Ai Assistant](Screenshots/Screenshot_2.png)
 
-### Resume Checker
-![Resume Checker](Screenshots/Screenshot_3.png)
+### Data Structure Visualization
+![Data Structure Visualization](Screenshots/Screenshot_3.png)
 
-### AI Analyzer
-![Resume Analyzer](Screenshots/Screenshot_4.png)
+### Light Background
+![Light Background](Screenshots/Screenshot_1.png)
 
 </div>
 
